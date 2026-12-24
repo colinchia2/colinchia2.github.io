@@ -184,6 +184,50 @@
   @keyframes chew { 0%,100% { transform: none; } 25%,65% { transform: scaleY(.45); } 45%,85% { transform: scaleY(1.15); } }
   .logo .chew { transform-box: fill-box; transform-origin: center; }
   @media (min-width: 601px) and (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card.big { grid-row: auto; } }
+
+  /* Round 2 (12/23): a small moving picture per app. Finished look is the default; animations only play from .go / .play. */
+  .tiers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .tiers span { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--body); }
+  .tiers .on { background: var(--app); border-color: var(--app); color: var(--ink); }
+  .mini-row { height: 44px; padding: 0 12px; background: var(--card); }
+  .tl { position: relative; flex: none; } .tl i { font-style: normal; } .tl .was { position: absolute; opacity: 0; }
+  .play .up, .go .up { animation: climb 1.5s cubic-bezier(.3,1.25,.45,1) both; position: relative; z-index: 1; }
+  .play .down, .go .down { animation: sink 1.5s cubic-bezier(.2,.8,.2,1) both; }
+  .play .was, .go .was { animation: wasA 1.5s linear both; } .play .now, .go .now { animation: nowS 1.5s linear both; }
+  @keyframes climb { 0%, 40% { transform: translateY(52px); box-shadow: none; } 70% { box-shadow: 0 10px 22px rgba(17,17,17,.14); } 100% { transform: none; box-shadow: none; } }
+  @keyframes sink { 0%, 40% { transform: translateY(-52px); } 100% { transform: none; } }
+  @keyframes wasA { 0%, 55% { opacity: 1; } 70%, 100% { opacity: 0; } } @keyframes nowS { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
+  .viz { padding: 16px; border-radius: 18px; background: #F6F6F6; display: grid; gap: 8px; min-height: 148px; align-content: center; }
+  .viz:empty { display: none; }
+  .viz .cap { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .go .deal { animation: deal .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 110ms + 150ms); }
+  @keyframes deal { from { opacity: 0; transform: translateY(12px); } }
+  .go .popin { animation: popstar .45s cubic-bezier(.3,1.6,.45,1) both; animation-delay: calc(var(--d, 0) * 130ms + 200ms); }
+  @keyframes popstar { from { opacity: 0; transform: scale(0) rotate(-40deg); } }
+  .sb-grid { display: grid; grid-template-columns: repeat(5, 26px); gap: 3px; justify-content: center; }
+  .sb-grid span { height: 26px; border-radius: 6px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+  .sb-grid .r1 { background: color-mix(in srgb, var(--app) 16%, #fff); } .sb-grid .r2 { background: color-mix(in srgb, var(--app) 34%, #fff); }
+  .sb-grid svg { width: 16px; height: 16px; fill: var(--ink); }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; }
+  .bars span { flex: 1; border-radius: 6px 6px 2px 2px; background: var(--app); height: var(--h); transform-origin: bottom; }
+  .go .bars span { animation: grow .7s cubic-bezier(.3,1.3,.45,1) both; animation-delay: calc(var(--d, 0) * 70ms + 150ms); }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .days { display: flex; gap: 8px; font-size: 11px; color: var(--muted); } .days span { flex: 1; text-align: center; }
+  .vrow { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+  .vrow b { font-weight: 600; } .vrow em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); }
+  .dot { flex: none; width: 18px; height: 18px; border-radius: 9px; background: var(--app); display: grid; place-items: center; }
+  .dot svg { width: 12px; height: 12px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; }
+  .go .dot svg { animation: tick .4s ease both; animation-delay: calc(var(--d, 0) * 110ms + 550ms); }
+  @keyframes tick { from { stroke-dashoffset: 20; } }
+  .wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 36px; }
+  .wave span { width: 4px; border-radius: 2px; background: var(--app); height: var(--h); }
+  .go .wave span { animation: talk .9s ease both; animation-delay: calc(var(--d, 0) * 40ms); }
+  @keyframes talk { 0% { transform: scaleY(.2); } 30% { transform: scaleY(1.5); } 60% { transform: scaleY(.6); } 100% { transform: none; } }
+  .meter { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+  .meter i { display: block; height: 12px; border-radius: 6px; background: var(--app); width: var(--w); transform-origin: left; }
+  .go .meter i { animation: widen .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 120ms + 150ms); }
+  @keyframes widen { from { transform: scaleX(0); } }
+  .total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 13px; color: var(--muted); } .total b { font: 800 24px 'Bricolage Grotesque', sans-serif; color: var(--ink); }
   .replay { position: fixed; left: 16px; bottom: 16px; z-index: 70; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #fx { display: none; } }
   @media (max-width: 520px) { .about { padding: 28px 20px; } }
@@ -222,7 +266,9 @@
     .card.big { grid-column: 1 / -1; grid-row: auto; }
     .card.big h3 { font-size: 24px; } .card.big p { font-size: 15px; }
     .mini { display: none; } .more { display: none; }
-    .sheet { left: 12px; right: 12px; width: auto; top: auto; bottom: max(12px, env(safe-area-inset-bottom, 0px)); margin: 0; }
+    .sheet { left: 12px; right: 12px; width: auto; top: auto; bottom: max(12px, env(safe-area-inset-bottom, 0px)); margin: 0; translate: none; max-height: calc(100dvh - 24px); overflow-y: auto; }
+    .sheet-in { padding: 22px 18px; gap: 16px; } .sheet h3 { font-size: 26px; } .sheet-logo svg { width: 60px; height: 60px; }
+    .card::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 22px; height: 22px; border-radius: 11px; border: 1px solid var(--line); background: no-repeat center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A3A3A' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
     .card::before { height: 4px; }
     .card-top { gap: 6px; } .card-top .logo { width: 40px; height: 40px; flex-shrink: 0; }
     .chip { font-size: 10px; padding: 2px 7px; white-space: nowrap; }
@@ -291,9 +337,11 @@
       </div>
       <div><h3 class="display">TasteBuddy</h3><p>A restaurant tracker and AI concierge for people who care where they eat.</p></div>
       <div class="mini" aria-hidden="true">
-        <div class="mini-row"><span class="tl">S</span><span class="mn">Lucali</span><span class="mc">Pizza</span></div>
-        <div class="mini-row"><span class="tl">A</span><span class="mn">Thai Diner</span><span class="mc">Thai</span></div>
+        <div class="tiers"><span class="on">S</span><span>A</span><span>B</span><span>C</span><span>Next Up</span><span>To Be Eaten</span></div>
+        <div class="mini-row up"><span class="tl"><i class="was">A</i><i class="now">S</i></span><span class="mn">Lucali</span><span class="mc">Pizza</span></div>
+        <div class="mini-row down"><span class="tl">A</span><span class="mn">Thai Diner</span><span class="mc">Thai</span></div>
         <div class="mini-row"><span class="tl">B</span><span class="mn">Menya Hidden</span><span class="mc">Ramen</span></div>
+        <div class="mini-row"><span class="tl">C</span><span class="mn">Corner Slice</span><span class="mc">Pizza</span></div>
       </div>
       <div class="card-foot"><span class="live">Live</span><span class="tag">iOS</span><span class="tag">Web</span><a class="visit" href="https://tastebuddy-colinchia2.pythonanywhere.com/" target="_blank" rel="noopener">Visit site<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><span class="more" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div>
     </article>
@@ -380,6 +428,7 @@
   <button class="sheet-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="sheet-in">
     <div class="sheet-head"><span class="sheet-logo"></span><div><h3 class="display" id="sheet-name"></h3><p class="sheet-desc"></p></div></div>
+    <div class="viz" aria-hidden="true"></div>
     <ul class="sheet-list"></ul>
     <p class="sheet-built"><span>Built with</span><b></b></p>
     <div class="sheet-foot"></div>
@@ -406,6 +455,19 @@ var menuBtn = document.querySelector('.menu-btn');
 // A card opens into a sheet that grows out of the card and shrinks back into it. Works with Reduce Motion too (no movement).
 (function () {
   var sheet = document.querySelector('.sheet'), scrim = document.querySelector('.sheet-scrim'), from = null, timer = 0;
+
+  // A small moving picture per app, drawn when its sheet opens. Example data, clearly illustrative.
+  var STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>', TICK = '<span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  function rows(list, tick) { return list.map(function (r, i) { return '<div class="vrow deal" style="--d:' + i + '">' + (tick ? TICK.replace('<svg', '<svg style="--d:' + i + '"') : '') + '<b>' + r[0] + '</b><em>' + r[1] + '</em></div>'; }).join(''); }
+  var VIZ = {
+    TasteBuddy: function () { return '<div class="cap">Lucali moves up to S tier</div><div class="mini-row up"><span class="tl"><i class="was">A</i><i class="now">S</i></span><span class="mn">Lucali</span><span class="mc">Pizza</span></div><div class="mini-row down"><span class="tl">A</span><span class="mn">Thai Diner</span><span class="mc">Thai</span></div><div class="mini-row"><span class="tl">B</span><span class="mn">Menya Hidden</span><span class="mc">Ramen</span></div>'; },
+    SolveBuddy: function () { var stars = { 1: 0, 8: 1, 10: 2, 17: 3, 24: 4 }, h = ''; for (var i = 0; i < 25; i++) h += '<span class="r' + ((i * 7 + (i / 5 | 0)) % 3) + '">' + (i in stars ? STAR.replace('<svg', '<svg class="popin" style="--d:' + stars[i] + '"') : '') + '</span>'; return '<div class="cap">One star in every row and column</div><div class="sb-grid">' + h + '</div>'; },
+    SweatBuddy: function () { var hs = [45, 70, 30, 85, 55, 100, 40]; return '<div class="cap">A week of workouts</div><div class="bars">' + hs.map(function (v, i) { return '<span style="--h:' + v + '%;--d:' + i + '"></span>'; }).join('') + '</div><div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>'; },
+    GigBuddy: function () { return '<div class="cap">This morning\'s finds</div>' + rows([['Pricing Manager', 'New'], ['Senior Analyst, Forecasting', 'New'], ['Strategy Lead', 'Reviewed']], true); },
+    BillBuddy: function () { return rows([['Music', 'renews Jan 4'], ['Cloud storage', 'renews Jan 12'], ['News', 'renews Jan 20']], false) + '<div class="total deal" style="--d:3"><span>3 renewals coming up</span></div>'; },
+    CheckBuddy: function () { var hs = [10, 18, 28, 14, 32, 22, 12, 26, 34, 16, 24, 12, 20, 8]; return '<div class="wave">' + hs.map(function (v, i) { return '<span style="--h:' + v + 'px;--d:' + i + '"></span>'; }).join('') + '</div>' + rows([['Call the dentist', 'Today'], ['Buy oat milk', 'Groceries']], true); },
+    SnackBuddy: function () { return '<div class="cap">Snack DNA</div>' + [['Sweet', 88], ['Salty', 62], ['Crunchy', 74]].map(function (m, i) { return '<div class="meter"><span>' + m[0] + '</span><i style="--w:' + m[1] + '%;--d:' + i + '"></i></div>'; }).join(''); }
+  };
   function fromRect() {
     var c = from.getBoundingClientRect(); sheet.style.transform = 'none'; var d = sheet.getBoundingClientRect();
     return 'translate(' + (c.left - d.left).toFixed(1) + 'px,' + (c.top - d.top).toFixed(1) + 'px) scale(' + (c.width / d.width).toFixed(4) + ',' + (c.height / d.height).toFixed(4) + ')';
@@ -419,6 +481,7 @@ var menuBtn = document.querySelector('.menu-btn');
     sheet.querySelector('.sheet-list').innerHTML = card.dataset.more.split('|').map(function (t) { return '<li></li>'; }).join('');
     card.dataset.more.split('|').forEach(function (t, i) { sheet.querySelectorAll('.sheet-list li')[i].textContent = t; });
     sheet.querySelector('.sheet-built b').textContent = card.dataset.built;
+    var name = card.querySelector('h3').textContent, viz = sheet.querySelector('.viz'); viz.classList.remove('go'); viz.innerHTML = VIZ[name] ? VIZ[name]() : ''; setTimeout(function () { viz.classList.add('go'); }, 60);
     var foot = sheet.querySelector('.sheet-foot'); foot.innerHTML = '';
     card.querySelectorAll('.card-foot .live, .card-foot .tag, .card-foot .visit').forEach(function (n) { foot.appendChild(n.cloneNode(true)); });
     sheet.hidden = false; sheet.style.transition = 'none'; sheet.classList.add('small'); sheet.style.transform = fromRect(); sheet.style.opacity = '.6';
